@@ -6,7 +6,7 @@ import axios from 'axios';
 // (SameSite=None; Secure) are treated as 1st-party and Chrome's 3rd-party
 // cookie blocking doesn't strip them.
 const API = axios.create({
-    baseURL: "/api",
+    baseURL: `${import.meta.env.VITE_API_URL}/api`,
     withCredentials: true,
 });
 
