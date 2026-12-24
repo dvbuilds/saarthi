@@ -121,9 +121,14 @@ const startServer = async () => {
         return res.status(err.status || 500).json({ message: err.expose ? err.message : "Something went wrong. Please try again." });
     });
 
-    app.listen(process.env.PORT, () => {
-        logger.info(`Server is running at PORT ${process.env.PORT}`);
+    const PORT = process.env.PORT || 5000;
+
+    app.listen(PORT, () => {
+        logger.info(`Server is running at PORT ${PORT}`);
     });
 };
 
-startServer();
+startServer().catch((error) => {
+    logger.fatal({ err: error }, "Server startup failed");
+    process.exit(1);
+});
